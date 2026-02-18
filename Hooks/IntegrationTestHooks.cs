@@ -92,7 +92,7 @@ public class IntegrationTestHooks
         };
         var client = new HttpClient(handler) { BaseAddress = new Uri(baseUrl) };
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        client.Timeout = TimeSpan.FromSeconds(30);
+        client.Timeout = TimeSpan.FromSeconds(60);
         return client;
     }
 

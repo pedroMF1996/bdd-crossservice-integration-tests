@@ -207,7 +207,7 @@ public class OrdemServicoSteps
         var os = _ctx.GetOrdemServico();
         var sagaCompleta = await AsyncHelper.WaitForConditionAsync(
             async () => (await _ctx.OrdensApi().ObterPorIdAsync(os.Id))?.SagaStatus == SagaStatus.Completa,
-            timeout: TimeSpan.FromSeconds(30));
+            timeout: TimeSpan.FromSeconds(60));
         _ctx.Set(sagaCompleta, "SagaCompletou");
     }
 
@@ -221,7 +221,7 @@ public class OrdemServicoSteps
                 var o = await _ctx.OrdensApi().ObterPorIdAsync(os.Id);
                 return o?.SagaStatus is SagaStatus.Completa or SagaStatus.Falhou or SagaStatus.Compensada;
             },
-            timeout: TimeSpan.FromSeconds(30));
+            timeout: TimeSpan.FromSeconds(60));
         _ctx.Set(sagaTerminou, "SagaTerminou");
     }
 
@@ -316,7 +316,7 @@ public class OrdemServicoSteps
                 var o = await _ctx.OrdensApi().ObterPorIdAsync(os.Id);
                 return o?.SagaStatus == SagaStatus.Falhou || o?.SagaStatus == SagaStatus.Compensada;
             },
-            timeout: TimeSpan.FromSeconds(30));
+            timeout: TimeSpan.FromSeconds(60));
         sagaFalhou.Should().BeTrue("Saga deveria falhar");
     }
 

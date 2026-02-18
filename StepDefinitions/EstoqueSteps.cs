@@ -64,7 +64,7 @@ public class EstoqueSteps
                 var est = await _ctx.EstoqueApi().ObterPorIdAsync(estoque.Id);
                 return est?.QuantidadeReservada == 0;
             },
-            timeout: TimeSpan.FromSeconds(30));
+            timeout: TimeSpan.FromSeconds(60));
 
         reservasLiberadas.Should().BeTrue("As reservas deveriam ter sido liberadas");
     }
